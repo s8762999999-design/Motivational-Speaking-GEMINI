@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>激勵演說大師課 | 深度解析與實戰指南</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #F7F5F0; /* Warm sand background */
+            color: #2C363F; /* Deep slate text */
+            scroll-behavior: smooth;
+        }
+
+        /* <!-- Chosen Palette: Warm Sand & Terracotta -->
+        <!-- Background: #F7F5F0 (Calm, grounding) -->
+        <!-- Primary Text: #2C363F (High contrast, professional) -->
+        <!-- Accent/Action: #D86A58 (Terracotta/Burnt Orange for energy and motivation) -->
+        <!-- Secondary Accents: #E8E3D9 (Soft borders/cards), #4A6C6F (Muted Teal for balance) -->
+        */
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab-btn.active {
+            border-bottom: 3px solid #D86A58;
+            color: #D86A58;
+            font-weight: 700;
+        }
+
+        /* Essential Chart Container Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px; /* Constrain max width for readability */
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F5F0; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .accordion-content {
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+        .accordion-content.open {
+            max-height: 500px; /* Arbitrary large number to allow content expansion */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Application Structure Plan: 
+This SPA is designed as an interactive "Masterclass" dashboard.
+Rather than a linear report, content is chunked into logical, actionable modules.
+1. Hero & Core Concept: Sets the stage, explains the "Why" via interactive psychological pillars.
+2. Frameworks: Uses a card-based layout for quick comparison of speech structures.
+3. Techniques: Employs an accordion design so users can drill down into specific micro-skills without overwhelming the screen.
+4. Case Studies: Uses a tabbed interface linked to a Chart.js Line Chart to visually demonstrate the "Emotional Curve" of famous speeches, making abstract concepts concrete.
+5. Context & Templates: Provides practical, copy-pasteable assets for immediate use.
+6. Cheat Sheet: A dense, one-page summary at the bottom for quick reference.
+This architecture supports both deep reading and quick referencing for a speaker preparing a presentation.
+-->
+
+<!-- Visualization & Content Choices: 
+1. Psychology Mechanisms -> Grid with Emoji icons -> Goal: Inform & Organize -> Justification: Breaks down dense psychological text into bite-sized, digestible principles. (NO SVG used).
+2. Speech Frameworks -> CSS Grid Cards -> Goal: Compare -> Justification: Allows side-by-side evaluation of different narrative structures.
+3. Case Studies (Emotional Curve) -> Chart.js Line Chart -> Goal: Change/Trends -> Justification: Best way to show how emotional intensity rises and falls over time during a speech. Interactive tabs change the dataset.
+4. Context Adaptation -> Interactive Dropdown/Select -> Goal: Filter/Inform -> Justification: Users only need to see the context relevant to them (e.g., Medical vs. Corporate).
+5. Templates -> Styled Monospace/Blockquote blocks -> Goal: Action/Utility -> Justification: Clearly delineates "theory" from "ready-to-use script".
+-->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl mr-2">🎙️</span>
+                    <span class="font-bold text-xl tracking-wider text-[#2C363F]">演說煉金術 <span class="font-light text-sm hidden sm:inline-block border-l border-gray-300 ml-2 pl-2">激勵演說大師課</span></span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-600">
+                    <a href="#fundamentals" class="hover:text-[#D86A58] transition">核心心理</a>
+                    <a href="#frameworks" class="hover:text-[#D86A58] transition">經典架構</a>
+                    <a href="#techniques" class="hover:text-[#D86A58] transition">實戰技巧</a>
+                    <a href="#cases" class="hover:text-[#D86A58] transition">案例分析</a>
+                    <a href="#templates" class="hover:text-[#D86A58] transition">腳本模板</a>
+                    <a href="#cheatsheet" class="bg-[#D86A58] text-white px-4 py-2 rounded-full hover:bg-[#c05948] transition shadow-md">速查表</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-[#2C363F] mb-6 leading-tight">
+            讓話語成為 <span class="text-[#D86A58]">驅動人心</span> 的力量
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg text-gray-600 mx-auto">
+            結合心理學機制與大師級架構，拆解「激勵演說」的底層邏輯。這不僅是一份報告，更是您打造撼動人心演講的實戰導航。
+        </p>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-24">
+
+        <!-- 1. 核心原理 (Fundamentals) -->
+        <section id="fundamentals" class="scroll-mt-20">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold flex items-center border-b-2 border-[#D86A58] pb-2 inline-block">
+                    <span class="text-2xl mr-2">🧠</span> 核心原理：演說的本質
+                </h2>
+                <p class="mt-4 text-gray-600 max-w-3xl">激勵演講與一般教學演講最大的差異在於：教學傳遞「資訊」（Information），而激勵演說觸發「狀態改變」（State Change）。它訴諸的是信念的轉移與行動的催化。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card p-6 rounded-xl hover:-translate-y-1 transition duration-300 border-t-4 border-t-[#D86A58]">
+                    <div class="text-3xl mb-3">🌊</div>
+                    <h3 class="font-bold text-lg mb-2">情緒感染</h3>
+                    <p class="text-sm text-gray-600 text-xs text-gray-500 mb-2">Emotional Contagion</p>
+                    <p class="text-sm text-gray-700">基於大腦的「鏡像神經元」。講者並非用文字說服，而是用自身的情緒狀態「感染」觀眾。若講者內心不激動，觀眾絕不會激動。</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-card p-6 rounded-xl hover:-translate-y-1 transition duration-300 border-t-4 border-t-[#4A6C6F]">
+                    <div class="text-3xl mb-3">🤝</div>
+                    <h3 class="font-bold text-lg mb-2">認同感建構</h3>
+                    <p class="text-sm text-gray-600 text-xs text-gray-500 mb-2">Identity Building</p>
+                    <p class="text-sm text-gray-700">打破「講者」與「聽眾」的對立，創造「我們」的共同體。透過描繪共同的痛點與願景，讓觀眾覺得「你懂我」。</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-card p-6 rounded-xl hover:-translate-y-1 transition duration-300 border-t-4 border-t-[#D86A58]">
+                    <div class="text-3xl mb-3">📖</div>
+                    <h3 class="font-bold text-lg mb-2">敘事說服</h3>
+                    <p class="text-sm text-gray-600 text-xs text-gray-500 mb-2">Narrative Persuasion</p>
+                    <p class="text-sm text-gray-700">當資訊被包裝成故事時，人類大腦的「防備機制（反駁心理）」會降低。我們容易懷疑數據，但很難反駁別人的真實經歷。</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="glass-card p-6 rounded-xl hover:-translate-y-1 transition duration-300 border-t-4 border-t-[#4A6C6F]">
+                    <div class="text-3xl mb-3">⚡</div>
+                    <h3 class="font-bold text-lg mb-2">多巴胺驅動</h3>
+                    <p class="text-sm text-gray-600 text-xs text-gray-500 mb-2">Dopamine Motivation</p>
+                    <p class="text-sm text-gray-700">演說中設定懸念、展示突破困難後的「獎勵願景」，能促使觀眾大腦分泌多巴胺，產生「我也想試試看」的強烈動機。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 經典結構 (Frameworks) -->
+        <section id="frameworks" class="scroll-mt-20">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold flex items-center border-b-2 border-[#D86A58] pb-2 inline-block">
+                    <span class="text-2xl mr-2">🏗️</span> 經典結構分析
+                </h2>
+                <p class="mt-4 text-gray-600">無結構的激勵只是情緒發洩。強大的演說依賴於精心設計的框架來引導聽眾的心理歷程。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Framework 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-[#2C363F] mb-1">1. 英雄旅程 (Hero's Journey)</h3>
+                    <p class="text-sm text-[#D86A58] font-medium mb-4">Joseph Campbell 經典模型</p>
+                    <div class="space-y-3">
+                        <div class="flex items-start"><span class="mr-2">🔹</span><p class="text-sm"><strong>流程：</strong> 平凡世界 → 歷險呼喚 → 陷入深淵(絕望) → 導師/頓悟出現 → 蛻變歸來。</p></div>
+                        <div class="flex items-start"><span class="mr-2">⏱️</span><p class="text-sm"><strong>時機：</strong> 創辦人故事、品牌發跡史、克服重大創傷的個人演講。</p></div>
+                        <div class="flex items-start"><span class="mr-2">⚖️</span><p class="text-sm"><strong>優缺：</strong> 極具感染力且史詩感強；但若「深淵」不夠慘烈，會顯得無病呻吟。</p></div>
+                    </div>
+                </div>
+
+                <!-- Framework 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-[#2C363F] mb-1">2. 痛點-掙扎-突破 (P-S-B)</h3>
+                    <p class="text-sm text-[#D86A58] font-medium mb-4">Problem → Struggle → Breakthrough</p>
+                    <div class="space-y-3">
+                        <div class="flex items-start"><span class="mr-2">🔹</span><p class="text-sm"><strong>流程：</strong> 拋出觀眾共鳴的痛點 → 描述嘗試解決卻失敗的掙扎 → 揭示關鍵的思維轉換與解法。</p></div>
+                        <div class="flex items-start"><span class="mr-2">⏱️</span><p class="text-sm"><strong>時機：</strong> 產品發布、商業提案、改變觀眾舊有習慣的演講。</p></div>
+                        <div class="flex items-start"><span class="mr-2">⚖️</span><p class="text-sm"><strong>優缺：</strong> 實用性極高，觀眾代入感強；若「突破」缺乏邏輯，會變成純推銷。</p></div>
+                    </div>
+                </div>
+
+                <!-- Framework 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-[#2C363F] mb-1">3. 過去-未來-橋樑 (B-A-B)</h3>
+                    <p class="text-sm text-[#D86A58] font-medium mb-4">Before → After → Bridge (Tony Robbins 常用)</p>
+                    <div class="space-y-3">
+                        <div class="flex items-start"><span class="mr-2">🔹</span><p class="text-sm"><strong>流程：</strong> 描繪現狀的痛苦(Before) → 描繪理想未來的願景(After) → 提供具體行動方案(Bridge)。</p></div>
+                        <div class="flex items-start"><span class="mr-2">⏱️</span><p class="text-sm"><strong>時機：</strong> 業務大會、直銷激勵、需要立即促進行動的場合。</p></div>
+                        <div class="flex items-start"><span class="mr-2">⚖️</span><p class="text-sm"><strong>優缺：</strong> 動力極強，對比強烈；但過度使用容易顯得誇大其詞、像直銷話術。</p></div>
+                    </div>
+                </div>
+
+                <!-- Framework 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-[#2C363F] mb-1">4. 故事-寓意-行動 (S-L-C)</h3>
+                    <p class="text-sm text-[#D86A58] font-medium mb-4">Story → Lesson → Call to Action</p>
+                    <div class="space-y-3">
+                        <div class="flex items-start"><span class="mr-2">🔹</span><p class="text-sm"><strong>流程：</strong> 講述一個簡短有衝擊力的故事 → 萃取出一個普世價值的道理 → 要求觀眾在此刻做出改變。</p></div>
+                        <div class="flex items-start"><span class="mr-2">⏱️</span><p class="text-sm"><strong>時機：</strong> TED 3-5分鐘短講、會議開場、Toastmasters 演講。</p></div>
+                        <div class="flex items-start"><span class="mr-2">⚖️</span><p class="text-sm"><strong>優缺：</strong> 結構最簡單、最不易出錯；但要出彩，極度依賴故事本身的罕見性與啟發性。</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 技巧拆解 (Techniques) -->
+        <section id="techniques" class="scroll-mt-20">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold flex items-center border-b-2 border-[#D86A58] pb-2 inline-block">
+                    <span class="text-2xl mr-2">🛠️</span> 微觀技巧拆解
+                </h2>
+                <p class="mt-4 text-gray-600">點擊下方技巧卡片，查看具體操作方式與教練級建議。</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Acc 1 -->
+                <div class="border border-gray-200 rounded-lg bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left font-bold text-lg flex justify-between items-center hover:bg-gray-50 transition" onclick="toggleAccordion('acc1', this)">
+                        1. 開場法則 (The Hook) - 打破預期心理
+                        <span class="text-gray-400 transform transition-transform duration-200">▼</span>
+                    </button>
+                    <div id="acc1" class="accordion-content bg-gray-50 px-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-4">
+                            <div class="bg-white p-4 rounded shadow-sm border-l-4 border-blue-400">
+                                <h4 class="font-bold text-sm text-gray-500 mb-1">🎯 實際範例句</h4>
+                                <p class="text-sm italic">"我們從小被灌輸一個巨大的謊言：只要努力就會成功。但今天，我要告訴你為什麼『不對的努力』正在毀掉你的人生。"</p>
+                            </div>
+                            <div class="bg-white p-4 rounded shadow-sm border-l-4 border-red-400">
+                                <h4 class="font-bold text-sm text-gray-500 mb-1">⚠️ 常見錯誤</h4>
+                                <p class="text-sm">"大家好，我很高興來到這裡，今天要講的主題是..." (極度無聊，瞬間流失注意力)。</p>
+                            </div>
+                            <div class="bg-white p-4 rounded shadow-sm border-l-4 border-green-400">
+                                <h4 class="font-bold text-sm text-gray-500 mb-1">💪 練習方式</h4>
+                                <p class="text-sm">**「剪刀法則」**：寫完講稿後，無情地把第一段的客套話全部剪掉，直接從故事的最戲劇性一刻開始講。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acc 2 -->
+                <div class="border border-gray-200 rounded-lg bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left font-bold text-lg flex justify-between items-center hover:bg-gray-50 transition" onclick="toggleAccordion('acc2', this)">
+                        2. 語音節奏與停頓 (Rhythm & Pauses)
+                        <span class="text-gray-400 transform transition-transform duration-200">▼</span>
+                    </button>
+                    <div id="acc2" class="accordion-content bg-gray-50 px-6">
+                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-4">
+                            <div class="bg-white p-4 rounded shadow-sm border-l-4 border-blue-400">
+                                <h4 class="font-bold text-sm text-gray-500 mb-1">🎯 核心概念</h4>
+                                <p class="text-sm">快語速製造焦慮與興奮；慢語速建立權威與沈思。**停頓（The Power Pause）** 是讓重點沉澱的空間。</p>
+                            </div>
+                            <div class="bg-white p-4 rounded shadow-sm border-l-4 border-red-400">
+                                <h4 class="font-bold text-sm text-gray-500 mb-1">⚠️ 常見錯誤</h4>
+                                <p class="text-sm">害怕冷場而用 "嗯、啊、然後" 填補空白。從頭到尾保持同一種高亢語速，導致觀眾聽覺疲勞。</p>
+                            </div>
+                            <div class="bg-white p-4 rounded shadow-sm border-l-4 border-green-400">
+                                <h4 class="font-bold text-sm text-gray-500 mb-1">💪 練習方式</h4>
+                                <p class="text-sm">講述重點金句後，在心裡默數「1001、1002、1003」，直視觀眾眼睛，忍住說話的衝動。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acc 3 -->
+                <div class="border border-gray-200 rounded-lg bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left font-bold text-lg flex justify-between items-center hover:bg-gray-50 transition" onclick="toggleAccordion('acc3', this)">
+                        3. 關鍵句設計 (Power Lines) - 打造傳播力
+                        <span class="text-gray-400 transform transition-transform duration-200">▼</span>
+                    </button>
+                    <div id="acc3" class="accordion-content bg-gray-50 px-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-4">
+                            <div class="bg-white p-4 rounded shadow-sm border-l-4 border-blue-400">
+                                <h4 class="font-bold text-sm text-gray-500 mb-1">🎯 實際範例句</h4>
+                                <p class="text-sm italic">"不要問這個世界需要什麼，問問什麼能讓你充滿活力地醒來。" (押韻、對比、簡短，適合發推特/IG)。</p>
+                            </div>
+                            <div class="bg-white p-4 rounded shadow-sm border-l-4 border-red-400">
+                                <h4 class="font-bold text-sm text-gray-500 mb-1">⚠️ 常見錯誤</h4>
+                                <p class="text-sm">句子過長，充滿專有名詞。例如："透過跨部門的協作與優化流程，我們能達到心靈層面的自我實現。" (太繞口)</p>
+                            </div>
+                            <div class="bg-white p-4 rounded shadow-sm border-l-4 border-green-400">
+                                <h4 class="font-bold text-sm text-gray-500 mb-1">💪 練習方式</h4>
+                                <p class="text-sm">**「12字法則」**：確保你的演講核心主軸，能用12個字以內寫完，並且具備對比感 (如：不是...而是...)。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 經典案例分析 (Case Studies with Interactive Chart) -->
+        <section id="cases" class="scroll-mt-20">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold flex items-center border-b-2 border-[#D86A58] pb-2 inline-block">
+                    <span class="text-2xl mr-2">📊</span> 經典案例：情緒曲線分析
+                </h2>
+                <p class="mt-4 text-gray-600">頂尖講者如何調控觀眾情緒？我們將演講歷程量化為「情緒張力 (Emotional Intensity)」。點擊不同講者查看其獨特的情緒動態圖。</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100">
+                <!-- Tabs -->
+                <div class="flex space-x-6 border-b border-gray-200 mb-6">
+                    <button class="tab-btn active pb-2 px-1 focus:outline-none transition" onclick="updateChart('jobs', this)">Steve Jobs (史丹佛)</button>
+                    <button class="tab-btn pb-2 px-1 focus:outline-none transition text-gray-500" onclick="updateChart('sinek', this)">Simon Sinek (黃金圈)</button>
+                    <button class="tab-btn pb-2 px-1 focus:outline-none transition text-gray-500" onclick="updateChart('robbins', this)">Tony Robbins (激發潛能)</button>
+                </div>
+
+                <!-- Content & Chart Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                    <!-- Text Info -->
+                    <div class="lg:col-span-1 space-y-4" id="case-info">
+                        <!-- Populated by JS -->
+                        <h3 class="text-2xl font-bold text-[#2C363F]">Connecting the Dots</h3>
+                        <p class="text-sm text-[#D86A58] font-bold">框架：三個小故事 (Story-Lesson 循環)</p>
+                        <p class="text-gray-600 text-sm">Steve Jobs 在史丹佛的演講。一開始情緒平緩，談論退學；接著講述被解雇的失落，情緒降至低點；最後談論死亡，將危機感化為強大的生命動力，在結尾達到高潮。</p>
+                        <div class="bg-gray-50 p-3 rounded border border-gray-200 mt-4">
+                            <span class="text-xs font-bold text-gray-500 block mb-1">💡 心理層面有效性</span>
+                            <span class="text-sm">極度的「脆弱性 (Vulnerability)」展現。神壇上的CEO談論死亡與失敗，瞬間拉近與台下學生的距離。</span>
+                        </div>
+                    </div>
+
+                    <!-- Chart Container -->
+                    <div class="lg:col-span-2">
+                        <div class="chart-container">
+                            <canvas id="emotionChart"></canvas>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-400 mt-2 px-4">
+                            <span>演講開場 (0%)</span>
+                            <span>中段發展 (50%)</span>
+                            <span>高潮結尾 (100%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 不同場域應用 (Context Adaptation) -->
+        <section id="context" class="scroll-mt-20">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold flex items-center border-b-2 border-[#D86A58] pb-2 inline-block">
+                    <span class="text-2xl mr-2">🌍</span> 場域應用策略
+                </h2>
+                <p class="mt-4 text-gray-600">「激勵」不是一種固定的高亢聲調。在不同情境下，必須調整「情緒、邏輯、行動」的比例。</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-6">
+                <!-- Sidebar Selectors -->
+                <div class="md:w-1/3 flex flex-col space-y-2">
+                    <button class="context-btn text-left px-4 py-3 rounded-lg bg-[#2C363F] text-white font-bold transition shadow-md" onclick="showContext('teaching', this)">🏫 教學 / 知識傳遞</button>
+                    <button class="context-btn text-left px-4 py-3 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 transition" onclick="showContext('health', this)">🏥 醫療 / 健康宣導</button>
+                    <button class="context-btn text-left px-4 py-3 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 transition" onclick="showContext('corporate', this)">🏢 企業內部激勵</button>
+                </div>
+
+                <!-- Content Panel -->
+                <div class="md:w-2/3 glass-card p-6 rounded-xl min-h-[250px]" id="context-panel">
+                    <h3 class="text-2xl font-bold mb-2">🏫 教學與講師場域</h3>
+                    <div class="flex space-x-2 mb-4">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded font-bold">引發好奇 > 情緒煽動</span>
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded font-bold">降低認知負荷</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">學生不需要你像直銷大會一樣吶喊。教學的激勵在於**「讓他們看見知識的價值」**。</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><strong>調整方式：</strong> 將框架改為「迷思 → 衝突 → 解密」。先打破學生的既有常識，產生認知失調，再用知識填補。</li>
+                        <li><strong>關鍵話術：</strong> "你們以為是A，但其實數據顯示是B。為什麼會這樣？想像一下如果掌握了B，你的工作會省下多少時間？"</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 實戰模板 (Templates) -->
+        <section id="templates" class="scroll-mt-20">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold flex items-center border-b-2 border-[#D86A58] pb-2 inline-block">
+                    <span class="text-2xl mr-2">📝</span> 實戰腳本模板
+                </h2>
+                <p class="mt-4 text-gray-600">可直接填空使用的架構，幫助你快速組織思緒。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 3 Min Template -->
+                <div class="bg-[#2C363F] text-white p-6 rounded-xl shadow-lg relative">
+                    <div class="absolute top-0 right-0 bg-[#D86A58] text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-xl">電梯簡報 / 快速分享</div>
+                    <h3 class="text-xl font-bold mb-4">⏱️ 3 分鐘行動短講 (B-A-B 變體)</h3>
+                    <div class="font-mono text-sm space-y-4 text-gray-300">
+                        <p><span class="text-[#D86A58] font-bold">[痛點開場]</span> 你們有沒有發現，我們團隊最近在 [填入一個明顯的問題/挫折] 上花費了太多時間？這導致我們 [填入最痛的代價，如：每天都在加班/流失客戶]。</p>
+                        
+                        <p><span class="text-[#D86A58] font-bold">[願景勾勒]</span> 想像一下，如果我們能做到 [填入理想狀態]，我們的日常工作會變成什麼樣子？我們將不再是救火隊，而是 [填入正面身份]。</p>
+                        
+                        <p><span class="text-[#D86A58] font-bold">[具體行動]</span> 這不是遙不可及的。從今天下午開始，我只需要大家做一個小小的改變：[填入一個極度具體、5分鐘能做完的行動]。讓我們一起奪回控制權。誰願意先試試？</p>
+                    </div>
+                </div>
+
+                <!-- 10 Min Template -->
+                <div class="bg-white border-2 border-[#2C363F] p-6 rounded-xl shadow-lg relative">
+                    <div class="absolute top-0 right-0 bg-[#2C363F] text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-xl">年度大會 / TEDx 風格</div>
+                    <h3 class="text-xl font-bold mb-4 text-[#2C363F]">🎯 10 分鐘願景演說 (英雄旅程縮減版)</h3>
+                    <div class="font-mono text-sm space-y-3 text-gray-700">
+                        <p><strong>[0-2分 | 共鳴故事]</strong> 講述一個與主題相關的個人/客戶失敗故事。強調當時的無力感。<i>"我當時坐在辦公室，看著這份報告，心想：這不可能做到。"</i></p>
+                        <p><strong>[2-4分 | 揭示核心衝突]</strong> 為什麼會失敗？點出系統性或思維上的根本原因。<i>"我們失敗不是因為不努力，而是我們走錯了方向。"</i></p>
+                        <p><strong>[4-7分 | 頓悟與解法]</strong> 分享那個「Aha Moment」。介紹你的新方法/產品/理念。<i>"直到我發現了這個法則...它改變了一切。"</i></p>
+                        <p><strong>[7-9分 | 證據與賦能]</strong> 提供數據或案例證明這行得通。把能力交給觀眾。<i>"這不是我的專利，[某某同事] 上週用了，業績成長了20%。你們也具備這種能力。"</i></p>
+                        <p><strong>[9-10分 | 情感呼籲與 CTA]</strong> 結合金句，要求具體行動。<i>"未來不是等來的，是我們今天決定的。請打開你的筆記本，寫下..."</i></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7 & 8. 避坑與進階 (Pitfalls & Advanced) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Pitfalls -->
+            <div class="bg-red-50 p-6 rounded-xl border border-red-100">
+                <h3 class="text-xl font-bold text-red-800 mb-4 flex items-center"><span class="text-2xl mr-2">☠️</span> 常見死亡陷阱</h3>
+                <ul class="space-y-3 text-sm text-gray-800">
+                    <li class="flex items-start"><span class="text-red-500 mr-2 mt-0.5">✖</span> <div><strong>過度雞湯化 (Toxic Positivity)：</strong> 只喊口號 "你可以的！"，卻不承認現實的困難。觀眾會覺得你脫離現實。</div></li>
+                    <li class="flex items-start"><span class="text-red-500 mr-2 mt-0.5">✖</span> <div><strong>無行動導向：</strong> 講完大家熱血沸騰，但走出會場不知道第一步要做什麼。激勵變成了廉價的娛樂。</div></li>
+                    <li class="flex items-start"><span class="text-red-500 mr-2 mt-0.5">✖</span> <div><strong>情緒不真實：</strong> 為了煽情而硬擠眼淚，或假裝激動。觀眾的潛意識能在一秒內看穿虛偽。</div></li>
+                </ul>
+            </div>
+
+            <!-- Advanced -->
+            <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                <h3 class="text-xl font-bold text-blue-800 mb-4 flex items-center"><span class="text-2xl mr-2">🚀</span> 教練級進階心法</h3>
+                <ul class="space-y-3 text-sm text-gray-800">
+                    <li class="flex items-start"><span class="text-blue-500 mr-2 mt-0.5">✔</span> <div><strong>建立個人風格：</strong> 內向者不需要學 Tony Robbins 吼叫。內向者的激勵來自於「極度的真誠與深邃的洞察」。</div></li>
+                    <li class="flex items-start"><span class="text-blue-500 mr-2 mt-0.5">✔</span> <div><strong>臨場互動 (Call & Response)：</strong> 不要只問 "對不對？"。問封閉式、能引發肢體動作的問題："有經歷過這件事的，請舉手。" (打破聽眾的肢體僵硬)</div></li>
+                    <li class="flex items-start"><span class="text-blue-500 mr-2 mt-0.5">✔</span> <div><strong>以終為始：</strong> 寫稿的第一步不是想開場，而是問自己："演講結束時，我要觀眾『想什麼』、『感覺什麼』、『做什麼』？"</div></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Cheat Sheet -->
+        <section id="cheatsheet" class="scroll-mt-20 pt-10">
+            <div class="bg-[#2C363F] text-white rounded-2xl p-8 shadow-2xl">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-black text-white tracking-widest uppercase">一頁式速查表 Cheat Sheet</h2>
+                    <p class="text-gray-400 mt-2">上台前 5 分鐘的最後檢核清單</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Column 1 -->
+                    <div>
+                        <h4 class="text-[#D86A58] font-bold border-b border-gray-600 pb-2 mb-3">1. 內容架構檢核</h4>
+                        <ul class="space-y-2 text-sm text-gray-300">
+                            <li>□ 開場是否有「模式中斷」(Pattern Interrupt)？</li>
+                            <li>□ 是否有清楚指出觀眾的痛點？</li>
+                            <li>□ 是否有講述一個具象化的故事？</li>
+                            <li>□ CTA (行動呼籲) 是否小到可以立即執行？</li>
+                            <li>□ 核心主旨能否用一句 12 字以內的話概括？</li>
+                        </ul>
+                    </div>
+                    <!-- Column 2 -->
+                    <div>
+                        <h4 class="text-[#D86A58] font-bold border-b border-gray-600 pb-2 mb-3">2. 傳遞技巧檢核</h4>
+                        <ul class="space-y-2 text-sm text-gray-300">
+                            <li>□ 是否設計了至少 3 次 2秒以上的停頓？</li>
+                            <li>□ 肢體是否開放？(避免雙手交叉抱胸)</li>
+                            <li>□ 眼神是否能停留在單一觀眾身上完成一個句子？</li>
+                            <li>□ 音調是否有高低起伏？(避免平鋪直敘)</li>
+                            <li>□ 我的情緒是否真實？</li>
+                        </ul>
+                    </div>
+                    <!-- Column 3 -->
+                    <div>
+                        <h4 class="text-[#D86A58] font-bold border-b border-gray-600 pb-2 mb-3">3. 緊急狀況應對</h4>
+                        <ul class="space-y-2 text-sm text-gray-300">
+                            <li><strong>忘詞時：</strong> 停頓，深呼吸，走到舞台另一邊，不要道歉，直接接下一段記得的。</li>
+                            <li><strong>觀眾冷淡：</strong> 改變語速，突然降低音量，或者問一個需要舉手的問題打破僵局。</li>
+                            <li><strong>硬體故障：</strong> 當作笑話自嘲，展現從容，"看來這份資料太機密了連投影機都不敢放。"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-100 py-8 text-center text-gray-500 text-sm">
+        <p>Created for "Motivational Speech Masterclass" Interactive Report.</p>
+        <p class="mt-2 font-bold text-[#2C363F]">營養師 李亮頡 AI研究開發 2026/05/04</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Accordion Logic ---
+        function toggleAccordion(id, btn) {
+            const content = document.getElementById(id);
+            const icon = btn.querySelector('span');
+            
+            // Toggle open class
+            content.classList.toggle('open');
+            
+            // Rotate icon
+            if (content.classList.contains('open')) {
+                icon.style.transform = 'rotate(180deg)';
+                btn.classList.add('text-[#D86A58]');
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+                btn.classList.remove('text-[#D86A58]');
+            }
+        }
+
+        // --- Context Adaptation Logic ---
+        const contextData = {
+            'teaching': {
+                icon: '🏫', title: '教學與講師場域',
+                tags: ['<span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded font-bold">引發好奇 > 情緒煽動</span>', '<span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded font-bold">降低認知負荷</span>'],
+                desc: '學生不需要你像直銷大會一樣吶喊。教學的激勵在於<strong>「讓他們看見知識的價值」</strong>。',
+                points: [
+                    '<strong>調整方式：</strong> 將框架改為「迷思 → 衝突 → 解密」。先打破學生的既有常識，產生認知失調，再用知識填補。',
+                    '<strong>關鍵話術：</strong> "你們以為是A，但其實數據顯示是B。為什麼會這樣？想像一下如果掌握了B，你的工作會省下多少時間？"'
+                ]
+            },
+            'health': {
+                icon: '🏥', title: '醫療或健康宣導',
+                tags: ['<span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded font-bold">恐懼轉化為希望</span>', '<span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded font-bold">高度同理心</span>'],
+                desc: '面對患者，過度激昂會顯得缺乏同理心。你需要做的是建立信任，並將他們對未來的恐懼轉化為可控的行動。',
+                points: [
+                    '<strong>調整方式：</strong> 使用「認同痛苦 → 專業引導 → 賦能」架構。不要指責病患的壞習慣。',
+                    '<strong>關鍵話術：</strong> "我知道要改變飲食習慣非常痛苦，很多人一開始都做不到。但我們把目標切小，這週只做一件事..."'
+                ]
+            },
+            'corporate': {
+                icon: '🏢', title: '企業內部激勵',
+                tags: ['<span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded font-bold">對齊共同願景</span>', '<span class="px-2 py-1 bg-teal-100 text-teal-800 text-xs rounded font-bold">創造急迫感</span>'],
+                desc: '員工最討厭畫大餅。企業激勵必須結合「殘酷的現實」與「具體的戰略」。',
+                points: [
+                    '<strong>調整方式：</strong> 使用「危機(現狀) → 轉機(策略) → 我們(團隊)」架構。強調集體身分。',
+                    '<strong>關鍵話術：</strong> "外面的市場不會等我們。如果我們繼續這樣做，這家公司3年後就不存在了。但如果我們今天開始執行這個新策略，我們將成為改寫規則的人。"'
+                ]
+            }
+        };
+
+        function showContext(type, btn) {
+            // Reset buttons
+            const btns = document.querySelectorAll('.context-btn');
+            btns.forEach(b => {
+                b.classList.remove('bg-[#2C363F]', 'text-white', 'shadow-md');
+                b.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            // Set active button
+            btn.classList.remove('bg-gray-100', 'text-gray-700');
+            btn.classList.add('bg-[#2C363F]', 'text-white', 'shadow-md');
+
+            // Update content
+            const data = contextData[type];
+            const panel = document.getElementById('context-panel');
+            
+            // Simple fade out/in effect
+            panel.style.opacity = 0;
+            setTimeout(() => {
+                let listItems = data.points.map(p => `<li>${p}</li>`).join('');
+                panel.innerHTML = `
+                    <h3 class="text-2xl font-bold mb-2">${data.icon} ${data.title}</h3>
+                    <div class="flex space-x-2 mb-4">${data.tags.join('')}</div>
+                    <p class="text-gray-700 mb-4">${data.desc}</p>
+                    <ul class="space-y-2 text-sm text-gray-600 list-disc pl-5">
+                        ${listItems}
+                    </ul>
+                `;
+                panel.style.opacity = 1;
+            }, 200);
+        }
+
+        // --- Chart.js Logic ---
+        const chartDataSets = {
+            'jobs': {
+                title: 'Connecting the Dots (Stanford)',
+                frame: '三個小故事 (Story-Lesson 循環)',
+                desc: 'Steve Jobs 在史丹佛的演講。開場平緩，談論退學；接著講述被解雇的失落，情緒降至低點；最後談論死亡，將危機感化為強大的生命動力，在結尾達到高潮。',
+                insight: '極度的「脆弱性 (Vulnerability)」展現。神壇上的CEO談論死亡與失敗，瞬間拉近與台下學生的距離。',
+                data: [2, 3, 4, 1, 3, 6, 8, 5, 9, 10], // X: Time, Y: Intensity (0-10)
+                color: '#2C363F'
+            },
+            'sinek': {
+                title: 'Start With Why (TED)',
+                frame: '邏輯推演 → 共鳴放大',
+                desc: 'Simon Sinek 使用「黃金圈」理論。開頭像是在上一堂管理學的課，利用邏輯與白板建立權威；中段切入蘋果與馬丁路德金的案例，情緒開始攀升；結尾將理論昇華為信仰。',
+                insight: '強大的「邏輯說服 (Logos) 轉化為 情感說服 (Pathos)」。先讓你的大腦同意，再讓你的心臣服。',
+                data: [3, 4, 4, 5, 7, 6, 8, 7, 8, 9],
+                color: '#4A6C6F'
+            },
+            'robbins': {
+                title: 'Unleash the Power Within',
+                frame: 'B-A-B 極致版 + 狀態打破',
+                desc: 'Tony Robbins 的風格是「能量管理」。一開場就處於極高能量狀態，透過大量互動打破觀眾原有的生理防備，全場維持在高強度，並在 CTA 階段達到狂熱。',
+                insight: '「生理狀態改變心理狀態」。他不僅用言語，更是用吼叫、跳躍強制改變觀眾的多巴胺分泌水平。',
+                data: [8, 7, 9, 8, 10, 8, 9, 8, 10, 10],
+                color: '#D86A58'
+            }
+        };
+
+        let emotionChart;
+
+        function initChart() {
+            const ctx = document.getElementById('emotionChart').getContext('2d');
+            
+            // Use custom plugin to draw background gradient representing "Action Zone" vs "Analysis Zone"
+            Chart.register({
+                id: 'backgroundZones',
+                beforeDraw: (chart) => {
+                    const {ctx, chartArea: {top, right, bottom, left, width, height}, scales: {y}} = chart;
+                    ctx.save();
+                    // Action Zone (Y: 7-10)
+                    ctx.fillStyle = 'rgba(216, 106, 88, 0.05)';
+                    const topZoneHeight = y.getPixelForValue(7) - top;
+                    ctx.fillRect(left, top, width, y.getPixelForValue(7) - top);
+                    ctx.restore();
+                }
+            });
+
+            emotionChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['0%', '10%', '20%', '30%', '40%', '50%', '60%', '70%', '80%', '90%', '100%'],
+                    datasets: [{
+                        label: '情緒張力',
+                        data: chartDataSets['jobs'].data,
+                        borderColor: chartDataSets['jobs'].color,
+                        backgroundColor: 'rgba(44, 54, 63, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: chartDataSets['jobs'].color,
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.4 // Smooth curve
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // CRITICAL for chart container constraints
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(0,0,0,0.8)',
+                            padding: 10,
+                            titleFont: { family: "'Noto Sans TC', sans-serif", size: 13 },
+                            bodyFont: { family: "'Noto Sans TC', sans-serif", size: 14, weight: 'bold' },
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return '情緒張力指數: ' + context.parsed.y + ' / 10';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 10,
+                            ticks: { stepSize: 2, color: '#9CA3AF' },
+                            grid: { color: '#F3F4F6' },
+                            title: { display: true, text: '情緒張力 (Intensity)', color: '#6B7280', font: {size: 12} }
+                        },
+                        x: {
+                            ticks: { display: false }, // Hidden X ticks, using HTML labels below
+                            grid: { display: false }
+                        }
+                    },
+                    animation: {
+                        duration: 800,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+
+        function updateChart(caseKey, btn) {
+            // Update active tab UI
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active', 'text-[#D86A58]');
+                b.classList.add('text-gray-500');
+            });
+            btn.classList.remove('text-gray-500');
+            btn.classList.add('active', 'text-[#D86A58]');
+
+            const data = chartDataSets[caseKey];
+
+            // Update Text Info
+            const infoDiv = document.getElementById('case-info');
+            infoDiv.style.opacity = 0;
+            
+            setTimeout(() => {
+                infoDiv.innerHTML = `
+                    <h3 class="text-2xl font-bold text-[#2C363F]">${data.title}</h3>
+                    <p class="text-sm text-[#D86A58] font-bold">框架：${data.frame}</p>
+                    <p class="text-gray-600 text-sm">${data.desc}</p>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-200 mt-4">
+                        <span class="text-xs font-bold text-gray-500 block mb-1">💡 心理層面有效性</span>
+                        <span class="text-sm">${data.insight}</span>
+                    </div>
+                `;
+                infoDiv.style.opacity = 1;
+            }, 300); // match animation speed
+
+            // Update Chart Data
+            emotionChart.data.datasets[0].data = data.data;
+            emotionChart.data.datasets[0].borderColor = data.color;
+            emotionChart.data.datasets[0].pointBorderColor = data.color;
+            emotionChart.data.datasets[0].backgroundColor = data.color + '20'; // add transparency for fill
+            emotionChart.update();
+        }
+
+        // Init on load
+        window.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            
+            // Add subtle transition to info div
+            document.getElementById('case-info').style.transition = 'opacity 0.3s ease';
+            document.getElementById('context-panel').style.transition = 'opacity 0.2s ease';
+        });
+
+    </script>
+</body>
+</html>
